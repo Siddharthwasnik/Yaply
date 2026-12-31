@@ -1,0 +1,399 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidInviteCode(code) {
+      return code is string && code.size() >= 6 && code.size() <= 16 && code.matches('^[A-Z0-9\\-]+$');
+    }
+
+    function isValidChannelName(name) {
+      return name is string && name.size() >= 2 && name.size() <= 40 && name.matches('^[a-z0-9\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Master Gate: Membership check against parent workspace
+    function isWorkspaceMember(workspaceId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid));
+    }
+
+    function isWorkspaceOwner(workspaceId) {
+      return isWorkspaceMember(workspaceId) &&
+        get(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)).data.role == 'owner';
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'photoURL', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'photoURL', 'updatedAt']) &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.photoURL is string && data.photoURL.size() <= 500 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidUserPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'updatedAt']) &&
+        data.uid == userId &&
+        data.uid == request.auth.uid &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidMembershipIndex(data, workspaceId) {
+      return data.keys().hasAll(['workspaceId', 'workspaceName', 'inviteCode', 'role', 'joinedAt']) &&
+        data.keys().hasOnly(['workspaceId', 'workspaceName', 'inviteCode', 'role', 'joinedAt']) &&
+        data.workspaceId == workspaceId &&
+        isValidId(data.workspaceId) &&
+        data.workspaceName is string && data.workspaceName.size() >= 2 && data.workspaceName.size() <= 60 &&
+        isValidInviteCode(data.inviteCode) &&
+        data.role in ['owner', 'member'] &&
+        data.joinedAt is timestamp;
+    }
+
+    function isValidWorkspace(data) {
+      return data.keys().hasAll(['name', 'inviteCode', 'ownerId', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['name', 'inviteCode', 'ownerId', 'createdAt', 'updatedAt']) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 60 &&
+        isValidInviteCode(data.inviteCode) &&
+        isValidId(data.ownerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidInviteCodeLookup(data) {
+      return data.keys().hasAll(['workspaceId', 'workspaceName', 'ownerId', 'createdAt']) &&
+        data.keys().hasOnly(['workspaceId', 'workspaceName', 'ownerId', 'createdAt']) &&
+        isValidId(data.workspaceId) &&
+        data.workspaceName is string && data.workspaceName.size() >= 2 && data.workspaceName.size() <= 60 &&
+        isValidId(data.ownerId) &&
+        data.createdAt == request.time;
+    }
+
+    function isValidWorkspaceMember(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'photoURL', 'role', 'inviteCode', 'joinedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'photoURL', 'role', 'inviteCode', 'joinedAt']) &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.photoURL is string && data.photoURL.size() <= 500 &&
+        data.role in ['owner', 'member'] &&
+        isValidInviteCode(data.inviteCode) &&
+        data.joinedAt is timestamp;
+    }
+
+    function isValidChannel(data, workspaceId) {
+      return data.keys().hasAll(['workspaceId', 'name', 'description', 'createdBy', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['workspaceId', 'name', 'description', 'createdBy', 'createdAt', 'updatedAt']) &&
+        data.workspaceId == workspaceId &&
+        isValidId(data.workspaceId) &&
+        isValidChannelName(data.name) &&
+        data.description is string && data.description.size() <= 200 &&
+        isValidId(data.createdBy) &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidReactionsMap(reactions) {
+      return reactions is map &&
+        reactions.keys().hasOnly(['thumbsUp', 'check', 'eyes', 'idea']) &&
+        (!('thumbsUp' in reactions) || (reactions.thumbsUp is list && reactions.thumbsUp.size() <= 50 && (reactions.thumbsUp.size() == 0 || reactions.thumbsUp[0] is string))) &&
+        (!('check' in reactions) || (reactions.check is list && reactions.check.size() <= 50 && (reactions.check.size() == 0 || reactions.check[0] is string))) &&
+        (!('eyes' in reactions) || (reactions.eyes is list && reactions.eyes.size() <= 50 && (reactions.eyes.size() == 0 || reactions.eyes[0] is string))) &&
+        (!('idea' in reactions) || (reactions.idea is list && reactions.idea.size() <= 50 && (reactions.idea.size() == 0 || reactions.idea[0] is string)));
+    }
+
+    function isValidMessage(data, workspaceId, channelId) {
+      return data.keys().hasAll([
+          'workspaceId', 'channelId', 'authorId', 'authorName', 'authorPhoto',
+          'text', 'replyCount', 'isPinned', 'reactions', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'workspaceId', 'channelId', 'authorId', 'authorName', 'authorPhoto',
+          'text', 'replyCount', 'isPinned', 'reactions', 'createdAt', 'updatedAt'
+        ]) &&
+        data.workspaceId == workspaceId &&
+        data.channelId == channelId &&
+        isValidId(data.workspaceId) &&
+        isValidId(data.channelId) &&
+        isValidId(data.authorId) &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
+        data.authorPhoto is string && data.authorPhoto.size() <= 500 &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 4000 &&
+        data.replyCount is int && data.replyCount >= 0 && data.replyCount <= 10000 &&
+        data.isPinned is bool &&
+        isValidReactionsMap(data.reactions) &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidThreadReply(data, workspaceId, channelId, messageId) {
+      return data.keys().hasAll([
+          'workspaceId', 'channelId', 'messageId', 'authorId',
+          'authorName', 'authorPhoto', 'text', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'workspaceId', 'channelId', 'messageId', 'authorId',
+          'authorName', 'authorPhoto', 'text', 'createdAt', 'updatedAt'
+        ]) &&
+        data.workspaceId == workspaceId &&
+        data.channelId == channelId &&
+        data.messageId == messageId &&
+        isValidId(data.workspaceId) &&
+        isValidId(data.channelId) &&
+        isValidId(data.messageId) &&
+        isValidId(data.authorId) &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
+        data.authorPhoto is string && data.authorPhoto.size() <= 500 &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 2000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    // --- Collection Rules ---
+
+    // Public User Profiles (No PII)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId);
+      allow list: if false;
+      allow create, update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserProfile(incoming(), userId);
+      allow delete: if false;
+
+      // PII Isolated Private Info
+      match /private/info {
+        allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+        allow list: if false;
+        allow create, update: if isVerifiedUser() &&
+          isValidId(userId) &&
+          request.auth.uid == userId &&
+          isValidUserPrivateInfo(incoming(), userId);
+        allow delete: if false;
+      }
+
+      // User's Workspace Membership Index
+      match /memberships/{workspaceId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(workspaceId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(workspaceId) &&
+          request.auth.uid == userId &&
+          isValidMembershipIndex(incoming(), workspaceId) &&
+          incoming().joinedAt == request.time &&
+          existsAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(userId)) &&
+          getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(userId)).data.role == incoming().role;
+        allow update: if false;
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(workspaceId) && request.auth.uid == userId;
+      }
+    }
+
+    // Single-doc Invite Code Lookup (listing strictly disabled)
+    match /inviteCodes/{inviteCode} {
+      allow get: if isSignedIn() && isValidInviteCode(inviteCode);
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidInviteCode(inviteCode) &&
+        isValidInviteCodeLookup(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        existsAfter(/databases/$(database)/documents/workspaces/$(incoming().workspaceId)) &&
+        getAfter(/databases/$(database)/documents/workspaces/$(incoming().workspaceId)).data.inviteCode == inviteCode &&
+        getAfter(/databases/$(database)/documents/workspaces/$(incoming().workspaceId)).data.ownerId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Workspaces
+    match /workspaces/{workspaceId} {
+      allow get: if isWorkspaceMember(workspaceId) && isValidId(workspaceId);
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(workspaceId) &&
+        isValidWorkspace(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        existsAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)) &&
+        existsAfter(/databases/$(database)/documents/inviteCodes/$(incoming().inviteCode));
+      allow update: if isVerifiedUser() &&
+        isValidId(workspaceId) &&
+        isValidWorkspace(incoming()) &&
+        isWorkspaceOwner(workspaceId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'updatedAt']);
+      allow delete: if false;
+
+      // Workspace Members (Master Gate)
+      match /members/{userId} {
+        allow get: if isWorkspaceMember(workspaceId) && isValidId(workspaceId) && isValidId(userId);
+        allow list: if isWorkspaceMember(workspaceId) && isValidId(workspaceId);
+        allow create: if isVerifiedUser() &&
+          isValidId(workspaceId) &&
+          isValidId(userId) &&
+          request.auth.uid == userId &&
+          isValidWorkspaceMember(incoming(), userId) &&
+          incoming().joinedAt == request.time &&
+          existsAfter(/databases/$(database)/documents/users/$(userId)/memberships/$(workspaceId)) &&
+          (
+            (
+              incoming().role == 'owner' &&
+              getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)).data.ownerId == request.auth.uid &&
+              getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)).data.inviteCode == incoming().inviteCode
+            ) ||
+            (
+              incoming().role == 'member' &&
+              exists(/databases/$(database)/documents/workspaces/$(workspaceId)) &&
+              get(/databases/$(database)/documents/workspaces/$(workspaceId)).data.inviteCode == incoming().inviteCode
+            )
+          );
+        allow update: if false;
+        allow delete: if isVerifiedUser() &&
+          isValidId(workspaceId) &&
+          isValidId(userId) &&
+          (request.auth.uid == userId || isWorkspaceOwner(workspaceId));
+      }
+
+      // Channels
+      match /channels/{channelId} {
+        allow get: if isWorkspaceMember(workspaceId) && isValidId(workspaceId) && isValidId(channelId);
+        allow list: if isWorkspaceMember(workspaceId) && isValidId(workspaceId);
+        allow create: if isVerifiedUser() &&
+          isValidId(workspaceId) &&
+          isValidId(channelId) &&
+          isValidChannel(incoming(), workspaceId) &&
+          incoming().createdBy == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          (
+            isWorkspaceMember(workspaceId) ||
+            getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/members/$(request.auth.uid)).data.uid == request.auth.uid
+          );
+        allow update: if isVerifiedUser() &&
+          isValidId(workspaceId) &&
+          isValidId(channelId) &&
+          isValidChannel(incoming(), workspaceId) &&
+          isWorkspaceMember(workspaceId) &&
+          incoming().workspaceId == existing().workspaceId &&
+          incoming().createdBy == existing().createdBy &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'updatedAt']);
+        allow delete: if false;
+
+        // Channel Messages
+        match /messages/{messageId} {
+          allow get: if isWorkspaceMember(workspaceId) && isValidId(workspaceId) && isValidId(channelId) && isValidId(messageId);
+          allow list: if isWorkspaceMember(workspaceId) && isValidId(workspaceId) && isValidId(channelId);
+          allow create: if isVerifiedUser() &&
+            isValidId(workspaceId) &&
+            isValidId(channelId) &&
+            isValidId(messageId) &&
+            isValidMessage(incoming(), workspaceId, channelId) &&
+            incoming().authorId == request.auth.uid &&
+            incoming().replyCount == 0 &&
+            incoming().createdAt == request.time &&
+            isWorkspaceMember(workspaceId) &&
+            exists(/databases/$(database)/documents/workspaces/$(workspaceId)/channels/$(channelId));
+          allow update: if isVerifiedUser() &&
+            isValidId(workspaceId) &&
+            isValidId(channelId) &&
+            isValidId(messageId) &&
+            isValidMessage(incoming(), workspaceId, channelId) &&
+            isWorkspaceMember(workspaceId) &&
+            incoming().workspaceId == existing().workspaceId &&
+            incoming().channelId == existing().channelId &&
+            incoming().authorId == existing().authorId &&
+            incoming().createdAt == existing().createdAt &&
+            (
+              // Action 1: Author edits message text
+              (
+                existing().authorId == request.auth.uid &&
+                incoming().diff(existing()).affectedKeys().hasOnly(['text', 'updatedAt'])
+              ) ||
+              // Action 2: Any member toggles pin status
+              incoming().diff(existing()).affectedKeys().hasOnly(['isPinned', 'updatedAt']) ||
+              // Action 3: Any member toggles reaction
+              incoming().diff(existing()).affectedKeys().hasOnly(['reactions', 'updatedAt']) ||
+              // Action 4: Increment replyCount when posting a thread reply
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['replyCount', 'updatedAt']) &&
+                incoming().replyCount == existing().replyCount + 1
+              )
+            );
+          allow delete: if isVerifiedUser() &&
+            isValidId(workspaceId) &&
+            isValidId(channelId) &&
+            isValidId(messageId) &&
+            isWorkspaceMember(workspaceId) &&
+            (existing().authorId == request.auth.uid || isWorkspaceOwner(workspaceId));
+
+          // Thread Replies
+          match /replies/{replyId} {
+            allow get: if isWorkspaceMember(workspaceId) && isValidId(workspaceId) && isValidId(channelId) && isValidId(messageId) && isValidId(replyId);
+            allow list: if isWorkspaceMember(workspaceId) && isValidId(workspaceId) && isValidId(channelId) && isValidId(messageId);
+            allow create: if isVerifiedUser() &&
+              isValidId(workspaceId) &&
+              isValidId(channelId) &&
+              isValidId(messageId) &&
+              isValidId(replyId) &&
+              isValidThreadReply(incoming(), workspaceId, channelId, messageId) &&
+              incoming().authorId == request.auth.uid &&
+              incoming().createdAt == request.time &&
+              isWorkspaceMember(workspaceId) &&
+              exists(/databases/$(database)/documents/workspaces/$(workspaceId)/channels/$(channelId)/messages/$(messageId)) &&
+              getAfter(/databases/$(database)/documents/workspaces/$(workspaceId)/channels/$(channelId)/messages/$(messageId)).data.replyCount ==
+                get(/databases/$(database)/documents/workspaces/$(workspaceId)/channels/$(channelId)/messages/$(messageId)).data.replyCount + 1;
+            allow update: if isVerifiedUser() &&
+              isValidId(workspaceId) &&
+              isValidId(channelId) &&
+              isValidId(messageId) &&
+              isValidId(replyId) &&
+              isValidThreadReply(incoming(), workspaceId, channelId, messageId) &&
+              isWorkspaceMember(workspaceId) &&
+              existing().authorId == request.auth.uid &&
+              incoming().workspaceId == existing().workspaceId &&
+              incoming().channelId == existing().channelId &&
+              incoming().messageId == existing().messageId &&
+              incoming().authorId == existing().authorId &&
+              incoming().createdAt == existing().createdAt &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['text', 'updatedAt']);
+            allow delete: if isVerifiedUser() &&
+              isValidId(workspaceId) &&
+              isValidId(channelId) &&
+              isValidId(messageId) &&
+              isValidId(replyId) &&
+              isWorkspaceMember(workspaceId) &&
+              (existing().authorId == request.auth.uid || isWorkspaceOwner(workspaceId));
+          }
+        }
+      }
+    }
+  }
+}
