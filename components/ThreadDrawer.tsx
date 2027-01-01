@@ -93,10 +93,12 @@ export function ThreadDrawer({
       className="fixed inset-0 z-40 lg:static lg:z-auto w-full lg:w-[390px] xl:w-[420px] shrink-0 border-l-2 border-neutral-950 bg-[#FFFDF7] flex flex-col h-full"
     >
       {/* Header */}
-      <div className="px-4 py-3 border-b-2 border-neutral-950 bg-[#F4EFE6] flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <h2 className="text-sm font-bold text-neutral-950 truncate">Thread</h2>
-          <p className="text-xs font-mono font-medium text-neutral-700 truncate">#{channelName}</p>
+      <div className="px-4 py-2.5 border-b-2 border-neutral-950 bg-[#F4EFE6] flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <h2 className="text-sm font-bold text-neutral-950">Thread</h2>
+          <span className="text-xs font-mono font-medium text-neutral-700 truncate">
+            #{channelName}
+          </span>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -104,17 +106,17 @@ export function ThreadDrawer({
             type="button"
             onClick={() => void handleSummarizeThread()}
             disabled={summarizing}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 transition-all whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 transition-all whitespace-nowrap shrink-0"
           >
             <Sparkles className="w-3.5 h-3.5 text-neutral-950" />
-            <span>{summarizing ? 'Summarizing...' : 'Summarize Thread'}</span>
+            <span>{summarizing ? 'Summarizing...' : 'Summarize'}</span>
           </button>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close thread drawer"
-            className="p-1.5 text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#FEE2E2] transition-colors"
+            className="p-1 text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#FEE2E2] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

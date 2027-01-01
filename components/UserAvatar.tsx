@@ -42,7 +42,7 @@ export function UserAvatar({ name, photoUrl, size = 32 }: UserAvatarProps) {
         height={size}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={`${sizeClass} object-cover border-2 border-neutral-950 bg-[#F4EFE6] shadow-[2px_2px_0px_0px_#0A0A0A] shrink-0`}
+        className={`${sizeClass} object-cover border-2 border-neutral-950 bg-[#F4EFE6] shrink-0`}
       />
     );
   }
@@ -50,7 +50,7 @@ export function UserAvatar({ name, photoUrl, size = 32 }: UserAvatarProps) {
   return (
     <div
       aria-hidden="true"
-      className={`${sizeClass} border-2 border-neutral-950 ${tintClass} text-neutral-950 font-bold shadow-[2px_2px_0px_0px_#0A0A0A] flex items-center justify-center shrink-0`}
+      className={`${sizeClass} border-2 border-neutral-950 ${tintClass} text-neutral-950 font-bold flex items-center justify-center shrink-0`}
     >
       {getInitials(name)}
     </div>

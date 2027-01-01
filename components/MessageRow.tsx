@@ -73,18 +73,16 @@ export function MessageRow({
     <article
       data-testid={`message-row-${message.id}`}
       className={`group relative py-3.5 px-4 -mx-4 transition-colors ${
-        isThreadActive
-          ? 'bg-[#FEF9C3]/70 border-l-4 border-l-neutral-950 pl-3'
-          : 'hover:bg-[#F4EFE6]/70'
+        isThreadActive ? 'bg-[#FEF9C3]/80' : 'hover:bg-[#F4EFE6]/70'
       }`}
     >
-      <div className="flex items-start gap-3.5">
+      <div className="flex items-start gap-3">
         <div className="mt-0.5 shrink-0">
           <UserAvatar name={message.authorName} photoUrl={message.authorPhoto} size={32} />
         </div>
 
         <div className="flex-1 min-w-0">
-          {/* Header line — clean unboxed metadata with typographic separator */}
+          {/* Header line */}
           <div className="flex items-baseline flex-wrap gap-2 mb-1">
             <span className="text-sm font-bold text-neutral-950">
               {message.authorName}
@@ -122,7 +120,7 @@ export function MessageRow({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-3 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 transition-all whitespace-nowrap shrink-0"
+                  className="px-3 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 hover:bg-[#FFD600] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
                 >
                   {saving ? 'Saving...' : 'Save'}
                 </button>
@@ -143,48 +141,51 @@ export function MessageRow({
           )}
 
           {/* Reactions + Thread Reply Trigger */}
-          <div className="flex flex-wrap items-center gap-2 mt-2.5">
-            {REACTION_KEYS.map((key) => {
-              const users = message.reactions?.[key] ?? [];
-              const active = users.includes(currentUserId);
-              if (users.length === 0) return null;
-              const { label, Icon } = REACTION_META[key];
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => onToggleReaction(message, key)}
-                  aria-label={`${label} reaction (${users.length})`}
-                  className={`inline-flex items-center gap-1.5 px-2 py-1 text-xs font-mono font-bold tabular-nums border-2 border-neutral-950 transition-all whitespace-nowrap shrink-0 ${
-                    active
-                      ? 'bg-[#FFE500] text-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A]'
-                      : 'bg-white text-neutral-800 hover:bg-[#F4EFE6]'
-                  }`}
-                >
-                  <Icon className="w-3 h-3" />
-                  <span>{users.length}</span>
-                </button>
-              );
-            })}
+          {(REACTION_KEYS.some((k) => (message.reactions?.[k]?.length ?? 0) > 0) ||
+            message.replyCount > 0) && (
+            <div className="flex flex-wrap items-center gap-1.5 mt-2">
+              {REACTION_KEYS.map((key) => {
+                const users = message.reactions?.[key] ?? [];
+                const active = users.includes(currentUserId);
+                if (users.length === 0) return null;
+                const { label, Icon } = REACTION_META[key];
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => onToggleReaction(message, key)}
+                    aria-label={`${label} reaction (${users.length})`}
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-mono font-bold tabular-nums border border-neutral-950 transition-colors whitespace-nowrap shrink-0 ${
+                      active
+                        ? 'bg-[#FFE500] text-neutral-950'
+                        : 'bg-white text-neutral-800 hover:bg-[#F4EFE6]'
+                    }`}
+                  >
+                    <Icon className="w-3 h-3" />
+                    <span>{users.length}</span>
+                  </button>
+                );
+              })}
 
-            {message.replyCount > 0 && (
-              <button
-                type="button"
-                onClick={() => onOpenThread(message)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-neutral-950 bg-[#BAE6FD] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#7DD3FC] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all whitespace-nowrap shrink-0"
-              >
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span className="tabular-nums">
-                  {message.replyCount} {message.replyCount === 1 ? 'reply' : 'replies'}
-                </span>
-              </button>
-            )}
-          </div>
+              {message.replyCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onOpenThread(message)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold text-neutral-950 bg-[#BAE6FD] border border-neutral-950 hover:bg-[#7DD3FC] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <MessageSquare className="w-3 h-3" />
+                  <span className="tabular-nums">
+                    {message.replyCount} {message.replyCount === 1 ? 'reply' : 'replies'}
+                  </span>
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Hover / Focus Action Toolbar */}
-        <div className="pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100 transition-opacity absolute right-3 top-2 z-10 flex items-center gap-0.5 bg-white border-2 border-neutral-950 shadow-[3px_3px_0px_0px_#0A0A0A] p-0.5">
-          {REACTION_KEYS.map((key) => {
+        <div className="pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100 transition-opacity absolute right-3 top-2 z-10 flex items-center gap-0.5 bg-white border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] p-0.5">
+          {(['thumbsUp', 'check'] as ReactionKey[]).map((key) => {
             const { label, Icon } = REACTION_META[key];
             return (
               <button

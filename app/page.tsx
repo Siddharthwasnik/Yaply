@@ -3,11 +3,11 @@
 import React, { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AuthLanding } from '@/components/AuthLanding';
-import { DispatchWorkspace } from '@/components/DispatchWorkspace';
+import { YaplyWorkspace } from '@/components/YaplyWorkspace';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { FirebaseProvider, useFirebaseAuth } from '@/components/FirebaseProvider';
 
-function DispatchAppContent() {
+function YaplyAppContent() {
   const searchParams = useSearchParams();
   const { user, authReady, authError, authErrorInfo, signingIn, signInWithGoogle, logOut } =
     useFirebaseAuth();
@@ -27,7 +27,7 @@ function DispatchAppContent() {
 
   if (user) {
     return (
-      <DispatchWorkspace
+      <YaplyWorkspace
         mode="live"
         firebaseUser={user}
         onSignIn={() => void signInWithGoogle()}
@@ -38,7 +38,7 @@ function DispatchAppContent() {
 
   if (demoMode) {
     return (
-      <DispatchWorkspace
+      <YaplyWorkspace
         mode="demo"
         firebaseUser={null}
         onSignIn={() => void signInWithGoogle()}
@@ -75,7 +75,7 @@ export default function HomePage() {
             </div>
           }
         >
-          <DispatchAppContent />
+          <YaplyAppContent />
         </Suspense>
       </FirebaseProvider>
     </ErrorBoundary>

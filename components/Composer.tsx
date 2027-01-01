@@ -186,7 +186,7 @@ export function Composer({
       )}
 
       {/* Main Input Box */}
-      <div className="border-2 border-neutral-950 bg-white shadow-[4px_4px_0px_0px_#0A0A0A] focus-within:bg-[#FFFDF7] transition-colors">
+      <div className="border-2 border-neutral-950 bg-white shadow-[3px_3px_0px_0px_#0A0A0A] focus-within:bg-[#FFFDF7] transition-colors">
         <label htmlFor={isReply ? 'thread-composer-input' : 'channel-composer-input'} className="sr-only">
           {placeholder}
         </label>
@@ -199,25 +199,22 @@ export function Composer({
           }}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          rows={isReply ? 2 : 3}
-          className="w-full px-3.5 pt-3 pb-2 text-sm font-medium text-neutral-950 placeholder:text-neutral-500 bg-transparent resize-none focus:outline-none"
+          rows={2}
+          className="w-full px-3.5 pt-2.5 pb-1.5 text-sm font-medium text-neutral-950 placeholder:text-neutral-500 bg-transparent resize-none focus:outline-none"
         />
 
-        <div className="px-3 py-2 border-t-2 border-neutral-950 bg-[#F4EFE6] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => void handleSuggestReplies()}
-              disabled={suggesting}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-neutral-950 bg-white border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#BAE6FD] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 transition-all whitespace-nowrap shrink-0"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-neutral-950" />
-              <span>{suggesting ? 'Drafting...' : 'Suggest Reply'}</span>
-            </button>
+        <div className="px-3 py-2 border-t border-neutral-950/20 bg-[#F4EFE6] flex items-center justify-between gap-3">
+          <div>
             {!isReply && (
-              <span className="hidden sm:inline text-xs font-medium text-neutral-600 whitespace-nowrap">
-                **bold** · `code` · Enter to send
-              </span>
+              <button
+                type="button"
+                onClick={() => void handleSuggestReplies()}
+                disabled={suggesting}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-neutral-950 bg-white border border-neutral-950 hover:bg-[#BAE6FD] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-neutral-950" />
+                <span>{suggesting ? 'Drafting...' : 'Suggest Reply'}</span>
+              </button>
             )}
           </div>
 
@@ -226,7 +223,7 @@ export function Composer({
             onClick={() => void submitMessage()}
             disabled={sending || text.trim().length === 0}
             aria-label={isReply ? 'Send thread reply' : 'Send message'}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:bg-[#E7E2D8] disabled:text-neutral-600 disabled:shadow-none disabled:cursor-not-allowed transition-all whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:bg-[#E7E2D8] disabled:text-neutral-600 disabled:shadow-none disabled:cursor-not-allowed transition-all whitespace-nowrap shrink-0"
           >
             <span>{sending ? 'Sending...' : 'Send'}</span>
             <Send className="w-3.5 h-3.5" />

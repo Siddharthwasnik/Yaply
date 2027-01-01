@@ -25,35 +25,35 @@ const sampleMessages: ChatMessage[] = [
     workspaceId: 'ws1',
     channelId: 'general',
     authorId: 'u1',
-    authorName: 'Maya Lin',
+    authorName: 'Riya Nair',
     authorPhoto: '',
-    text: 'Finalized the **Q3 roadmap** draft in `docs/q3-plan`.',
+    text: 'Finalized the **sprint checklist** draft in `docs/sprint-plan`.',
     replyCount: 2,
     isPinned: true,
     reactions: { thumbsUp: ['u2'] },
-    createdAtMs: Date.UTC(2026, 4, 10, 9, 30),
-    updatedAtMs: Date.UTC(2026, 4, 10, 9, 30),
+    createdAtMs: Date.UTC(2027, 0, 1, 9, 30),
+    updatedAtMs: Date.UTC(2027, 0, 1, 9, 30),
   },
   {
     id: 'm2',
     workspaceId: 'ws1',
     channelId: 'general',
     authorId: 'u2',
-    authorName: 'Julian Vance',
+    authorName: 'Aarav Mehta',
     authorPhoto: '',
-    text: 'Looks clean! Let us review API latency before release.',
+    text: 'Looks good! Let us verify Firestore rules before the demo.',
     replyCount: 0,
     isPinned: false,
     reactions: {},
-    createdAtMs: Date.UTC(2026, 4, 10, 9, 45),
-    updatedAtMs: Date.UTC(2026, 4, 10, 9, 45),
+    createdAtMs: Date.UTC(2027, 0, 1, 9, 45),
+    updatedAtMs: Date.UTC(2027, 0, 1, 9, 45),
   },
 ];
 
 test('filterMessagesByQuery matches message text and author name case-insensitively', () => {
   assert.equal(filterMessagesByQuery(sampleMessages, '').length, 2);
-  assert.equal(filterMessagesByQuery(sampleMessages, 'roadmap').length, 1);
-  assert.equal(filterMessagesByQuery(sampleMessages, 'julian').length, 1);
+  assert.equal(filterMessagesByQuery(sampleMessages, 'checklist').length, 1);
+  assert.equal(filterMessagesByQuery(sampleMessages, 'aarav').length, 1);
   assert.equal(filterMessagesByQuery(sampleMessages, 'nonexistent').length, 0);
 });
 
@@ -74,38 +74,38 @@ test('toggleReactionForUser adds and removes user id immutably', () => {
 });
 
 test('parseInlineSegments separates bold and inline code tokens', () => {
-  const segments = parseInlineSegments('Check **Q3 roadmap** in `docs/q3-plan`.');
+  const segments = parseInlineSegments('Check **sprint checklist** in `docs/sprint-plan`.');
   assert.deepEqual(segments, [
     { type: 'text', value: 'Check ' },
-    { type: 'bold', value: 'Q3 roadmap' },
+    { type: 'bold', value: 'sprint checklist' },
     { type: 'text', value: ' in ' },
-    { type: 'code', value: 'docs/q3-plan' },
+    { type: 'code', value: 'docs/sprint-plan' },
     { type: 'text', value: '.' },
   ]);
 });
 
 test('validation helpers enforce blueprint constraints', () => {
   assert.equal(validateWorkspaceName('A').ok, false);
-  assert.equal(validateWorkspaceName('Studio Core').ok, true);
+  assert.equal(validateWorkspaceName('Capstone Group 04').ok, true);
 
-  assert.equal(normalizeChannelSlug('  Product Launch! '), 'product-launch');
+  assert.equal(normalizeChannelSlug('  Backend API! '), 'backend-api');
   assert.equal(validateChannelInput('a', '').ok, false);
-  assert.equal(validateChannelInput('Design Critique', 'Weekly reviews').ok, true);
+  assert.equal(validateChannelInput('Backend API', 'Schema and rules').ok, true);
 
   assert.equal(validateInviteCode('ab').ok, false);
-  assert.equal(validateInviteCode('dsp-8492').value, 'DSP-8492');
+  assert.equal(validateInviteCode('ypl-8492').value, 'YPL-8492');
 
   assert.equal(validateMessageText('   ').ok, false);
-  assert.equal(validateMessageText('Ready to ship').ok, true);
+  assert.equal(validateMessageText('Ready for demo').ok, true);
 });
 
 test('formatting helpers return deterministic outputs', () => {
-  assert.equal(getInitials('Maya Lin'), 'ML');
+  assert.equal(getInitials('Riya Nair'), 'RN');
   assert.equal(getInitials('Solo'), 'SO');
   assert.equal(formatShortTime(0), '--:--');
-  const now = new Date(2026, 4, 10, 12, 0).getTime();
-  const todayMsg = new Date(2026, 4, 10, 9, 0).getTime();
-  const yesterdayMsg = new Date(2026, 4, 9, 18, 0).getTime();
+  const now = new Date(2027, 0, 1, 12, 0).getTime();
+  const todayMsg = new Date(2027, 0, 1, 9, 0).getTime();
+  const yesterdayMsg = new Date(2026, 11, 31, 18, 0).getTime();
   assert.equal(formatDayLabel(todayMsg, now), 'Today');
   assert.equal(formatDayLabel(yesterdayMsg, now), 'Yesterday');
 });
