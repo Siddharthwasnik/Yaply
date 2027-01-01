@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'motion/react';
 import { MessageSquare, Pin, X } from 'lucide-react';
 import { formatShortTime, type ChatMessage } from '@/lib/chat-logic';
@@ -21,6 +21,13 @@ export function PinnedDrawer({
   onUnpin,
   onOpenThread,
 }: PinnedDrawerProps) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
   return (
     <motion.aside
       initial={{ opacity: 0, x: 16 }}

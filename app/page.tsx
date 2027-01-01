@@ -9,7 +9,7 @@ import { FirebaseProvider, useFirebaseAuth } from '@/components/FirebaseProvider
 
 function DispatchAppContent() {
   const searchParams = useSearchParams();
-  const { user, authReady, authError, signingIn, signInWithGoogle, logOut } =
+  const { user, authReady, authError, authErrorInfo, signingIn, signInWithGoogle, logOut } =
     useFirebaseAuth();
   const [manualDemoMode, setManualDemoMode] = useState(false);
   const demoMode = manualDemoMode || searchParams.get('autostart') === '1';
@@ -44,6 +44,9 @@ function DispatchAppContent() {
         onSignIn={() => void signInWithGoogle()}
         onSignOut={() => void logOut()}
         onExitDemo={() => setManualDemoMode(false)}
+        signingIn={signingIn}
+        authError={authError}
+        authErrorInfo={authErrorInfo}
       />
     );
   }
@@ -54,6 +57,7 @@ function DispatchAppContent() {
       onEnterPreview={() => setManualDemoMode(true)}
       signingIn={signingIn}
       authError={authError}
+      authErrorInfo={authErrorInfo}
     />
   );
 }

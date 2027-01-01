@@ -216,7 +216,7 @@ export function Composer({
             </button>
             {!isReply && (
               <span className="hidden sm:inline text-xs font-medium text-neutral-600 whitespace-nowrap">
-                Enter to send · Shift+Enter for newline
+                **bold** · `code` · Enter to send
               </span>
             )}
           </div>
@@ -226,7 +226,7 @@ export function Composer({
             onClick={() => void submitMessage()}
             disabled={sending || text.trim().length === 0}
             aria-label={isReply ? 'Send thread reply' : 'Send message'}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-50 disabled:shadow-none transition-all whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:bg-[#E7E2D8] disabled:text-neutral-600 disabled:shadow-none disabled:cursor-not-allowed transition-all whitespace-nowrap shrink-0"
           >
             <span>{sending ? 'Sending...' : 'Send'}</span>
             <Send className="w-3.5 h-3.5" />

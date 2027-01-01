@@ -17,6 +17,7 @@ import {
   validateMessageText,
   normalizeChannelSlug,
 } from './validation';
+import { formatFirebaseAuthError } from './firebase-auth-error';
 
 const sampleMessages: ChatMessage[] = [
   {
@@ -107,4 +108,29 @@ test('formatting helpers return deterministic outputs', () => {
   const yesterdayMsg = new Date(2026, 4, 9, 18, 0).getTime();
   assert.equal(formatDayLabel(todayMsg, now), 'Today');
   assert.equal(formatDayLabel(yesterdayMsg, now), 'Yesterday');
+});
+
+test('formatFirebaseAuthError gives actionable guidance for auth/unauthorized-domain', () => {
+  const externalErr = formatFirebaseAuthError(
+    { code: 'auth/unauthorized-domain', message: 'Firebase: Error (auth/unauthorized-domain).' },
+    'chat-app-fb0bc',
+    { hostname: 'yaply.vercel.app' },
+  );
+  assert.equal(externalErr.code, 'auth/unauthorized-domain');
+  assert.equal(externalErr.unauthorizedHost, 'yaply.vercel.app');
+  assert.equal(
+    externalErr.firebaseSettingsUrl,
+    'https://console.firebase.google.com/project/chat-app-fb0bc/authentication/settings',
+  );
+  assert.match(externalErr.message, /yaply\.vercel\.app/);
+
+  const loopbackErr = formatFirebaseAuthError(
+    new Error('Firebase: Error (auth/unauthorized-domain).'),
+    'chat-app-fb0bc',
+    { hostname: '127.0.0.1', port: '3000', protocol: 'http:', pathname: '/', search: '?autostart=1' },
+  );
+  assert.equal(loopbackErr.localLoopbackFixUrl, 'http://localhost:3000/?autostart=1');
+
+  const popupErr = formatFirebaseAuthError({ code: 'auth/popup-blocked' }, 'chat-app-fb0bc');
+  assert.match(popupErr.message, /popup/i);
 });

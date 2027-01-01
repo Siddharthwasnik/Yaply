@@ -49,6 +49,7 @@ import {
   DEMO_USER,
   DEMO_WORKSPACES,
 } from '@/lib/demo-seed';
+import type { FormattedAuthError } from '@/lib/firebase-auth-error';
 import { generateInviteCode, generateSlugId, type ReactionKey } from '@/lib/validation';
 import { Composer } from './Composer';
 import { MessageRow } from './MessageRow';
@@ -61,6 +62,7 @@ import {
   JoinWorkspaceModal,
 } from './WorkspaceModals';
 import { UserAvatar } from './UserAvatar';
+import { YaplyLogo } from './YaplyLogo';
 
 interface DispatchWorkspaceProps {
   mode: 'live' | 'demo';
@@ -68,6 +70,9 @@ interface DispatchWorkspaceProps {
   onSignIn: () => void;
   onSignOut: () => void;
   onExitDemo?: () => void;
+  signingIn?: boolean;
+  authError?: string | null;
+  authErrorInfo?: FormattedAuthError | null;
 }
 
 export function DispatchWorkspace({
@@ -75,6 +80,10 @@ export function DispatchWorkspace({
   firebaseUser,
   onSignIn,
   onSignOut,
+  onExitDemo,
+  signingIn = false,
+  authError = null,
+  authErrorInfo = null,
 }: DispatchWorkspaceProps) {
   const activeUser = useMemo(() => {
     if (mode === 'live' && firebaseUser) {
@@ -692,9 +701,7 @@ export function DispatchWorkspace({
         {/* Brand + Workspace Selector */}
         <div className="p-4 border-b-2 border-neutral-950 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-lg font-extrabold tracking-tight text-neutral-950 font-display whitespace-nowrap">
-              Yaply
-            </span>
+            <YaplyLogo compact />
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(false)}
@@ -820,10 +827,37 @@ export function DispatchWorkspace({
               <button
                 type="button"
                 onClick={onSignIn}
-                className="w-full px-3 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all whitespace-nowrap"
+                disabled={signingIn}
+                className="w-full px-3 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 transition-all whitespace-nowrap"
               >
-                Sign in with Google to sync
+                {signingIn ? 'Connecting...' : 'Sign in with Google to sync'}
               </button>
+              {authError && (
+                <div
+                  role="alert"
+                  className="p-2 bg-[#FEE2E2] border border-neutral-950 text-[11px] font-semibold text-red-950 leading-snug space-y-1.5"
+                >
+                  <p>{authError}</p>
+                  {authErrorInfo?.localLoopbackFixUrl && (
+                    <a
+                      href={authErrorInfo.localLoopbackFixUrl}
+                      className="inline-block px-2 py-0.5 bg-[#FFE500] border border-neutral-950 text-neutral-950 font-bold"
+                    >
+                      Open localhost
+                    </a>
+                  )}
+                  {authErrorInfo?.firebaseSettingsUrl && (
+                    <a
+                      href={authErrorInfo.firebaseSettingsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block px-2 py-0.5 bg-white border border-neutral-950 text-neutral-950 font-bold"
+                    >
+                      Firebase Authorized Domains
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           )}
 
@@ -844,7 +878,7 @@ export function DispatchWorkspace({
               </div>
             </div>
 
-            {mode === 'live' && (
+            {mode === 'live' ? (
               <button
                 type="button"
                 onClick={onSignOut}
@@ -854,6 +888,18 @@ export function DispatchWorkspace({
               >
                 <LogOut className="w-4 h-4" />
               </button>
+            ) : (
+              onExitDemo && (
+                <button
+                  type="button"
+                  onClick={onExitDemo}
+                  aria-label="Exit demo preview"
+                  title="Back to landing"
+                  className="px-2 py-1 text-[11px] font-bold text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#F4EFE6] transition-colors shrink-0 whitespace-nowrap"
+                >
+                  Landing
+                </button>
+              )
             )}
           </div>
         </div>
@@ -919,14 +965,17 @@ export function DispatchWorkspace({
                 setShowPinnedDrawer((prev) => !prev);
               }}
               aria-expanded={showPinnedDrawer}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all whitespace-nowrap shrink-0 ${
+              aria-label={`Pinned messages (${pinnedMessages.length})`}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all whitespace-nowrap shrink-0 ${
                 showPinnedDrawer
                   ? 'bg-neutral-950 text-white'
                   : 'bg-white text-neutral-950 hover:bg-[#F4EFE6]'
               }`}
             >
               <Pin className="w-3.5 h-3.5" />
-              <span className="tabular-nums">Pinned ({pinnedMessages.length})</span>
+              <span className="tabular-nums">
+                <span className="hidden sm:inline">Pinned </span>({pinnedMessages.length})
+              </span>
             </button>
 
             {/* Primary AI Action */}
@@ -934,7 +983,7 @@ export function DispatchWorkspace({
               type="button"
               onClick={() => void handleSummarizeChannel()}
               disabled={summarizingChannel || messages.length === 0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-50 disabled:shadow-none transition-all whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:bg-[#E7E2D8] disabled:text-neutral-600 disabled:shadow-none disabled:cursor-not-allowed transition-all whitespace-nowrap shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>{summarizingChannel ? 'Summarizing...' : 'Summarize'}</span>
@@ -1045,6 +1094,7 @@ export function DispatchWorkspace({
                     <MessageRow
                       message={msg}
                       currentUserId={activeUser.uid}
+                      isThreadActive={activeThreadMessageId === msg.id}
                       onOpenThread={(target) => {
                         setShowPinnedDrawer(false);
                         setActiveThreadMessageId(target.id);

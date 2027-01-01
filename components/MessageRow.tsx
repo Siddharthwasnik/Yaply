@@ -29,6 +29,7 @@ const REACTION_META: Record<ReactionKey, { label: string; Icon: React.ComponentT
 interface MessageRowProps {
   message: ChatMessage;
   currentUserId: string;
+  isThreadActive?: boolean;
   onOpenThread: (message: ChatMessage) => void;
   onToggleReaction: (message: ChatMessage, key: ReactionKey) => void;
   onTogglePin: (message: ChatMessage) => void;
@@ -39,6 +40,7 @@ interface MessageRowProps {
 export function MessageRow({
   message,
   currentUserId,
+  isThreadActive = false,
   onOpenThread,
   onToggleReaction,
   onTogglePin,
@@ -70,7 +72,11 @@ export function MessageRow({
   return (
     <article
       data-testid={`message-row-${message.id}`}
-      className="group relative py-3.5 px-4 -mx-4 hover:bg-[#F4EFE6]/70 transition-colors"
+      className={`group relative py-3.5 px-4 -mx-4 transition-colors ${
+        isThreadActive
+          ? 'bg-[#FEF9C3]/70 border-l-4 border-l-neutral-950 pl-3'
+          : 'hover:bg-[#F4EFE6]/70'
+      }`}
     >
       <div className="flex items-start gap-3.5">
         <div className="mt-0.5 shrink-0">
@@ -177,7 +183,7 @@ export function MessageRow({
         </div>
 
         {/* Hover / Focus Action Toolbar */}
-        <div className="opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity flex items-center gap-0.5 bg-white border-2 border-neutral-950 shadow-[3px_3px_0px_0px_#0A0A0A] p-0.5 shrink-0">
+        <div className="pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100 transition-opacity absolute right-3 top-2 z-10 flex items-center gap-0.5 bg-white border-2 border-neutral-950 shadow-[3px_3px_0px_0px_#0A0A0A] p-0.5">
           {REACTION_KEYS.map((key) => {
             const { label, Icon } = REACTION_META[key];
             return (

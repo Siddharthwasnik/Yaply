@@ -18,6 +18,12 @@ export const DEMO_WORKSPACES: WorkspaceSummary[] = [
     inviteCode: 'YPL-4829',
     role: 'owner',
   },
+  {
+    id: 'campus-capstone',
+    name: 'Campus Capstone',
+    inviteCode: 'YPL-9042',
+    role: 'owner',
+  },
 ];
 
 export const DEMO_CHANNELS: Record<string, ChannelItem[]> = {
@@ -42,6 +48,22 @@ export const DEMO_CHANNELS: Record<string, ChannelItem[]> = {
       name: 'design-critique',
       description: 'Typography, spacing audits, and component feedback.',
       createdBy: 'demo-user-elena',
+    },
+  ],
+  'campus-capstone': [
+    {
+      id: 'architecture',
+      workspaceId: 'campus-capstone',
+      name: 'architecture',
+      description: 'Real-time Firestore sync, security rules, and Gemini API routes.',
+      createdBy: 'demo-user-elena',
+    },
+    {
+      id: 'demo-prep',
+      workspaceId: 'campus-capstone',
+      name: 'demo-prep',
+      description: 'Slide flow, live walkthrough timing, and faculty Q&A notes.',
+      createdBy: 'u-maya',
     },
   ],
 };
@@ -125,6 +147,38 @@ export const DEMO_MESSAGES: Record<string, ChatMessage[]> = {
       updatedAtMs: baseTime + 35 * 60000,
     },
   ],
+  'campus-capstone:architecture': [
+    {
+      id: 'm-cap-1',
+      workspaceId: 'campus-capstone',
+      channelId: 'architecture',
+      authorId: 'demo-user-elena',
+      authorName: 'Elena Rostova',
+      authorPhoto: '',
+      text: 'Workspace isolation is enforced in `firestore.rules` using membership documents, while Gemini AI summaries run strictly server-side inside `/api/ai/*`.',
+      replyCount: 1,
+      isPinned: true,
+      reactions: { check: ['u-maya'], idea: ['u-soren'] },
+      createdAtMs: baseTime + 40 * 60000,
+      updatedAtMs: baseTime + 40 * 60000,
+    },
+  ],
+  'campus-capstone:demo-prep': [
+    {
+      id: 'm-dp-1',
+      workspaceId: 'campus-capstone',
+      channelId: 'demo-prep',
+      authorId: 'u-maya',
+      authorName: 'Maya Lin',
+      authorPhoto: '',
+      text: 'For the live demo: **1)** show workspace switching & invite codes, **2)** open a slide-over thread, **3)** trigger an AI channel digest.',
+      replyCount: 0,
+      isPinned: true,
+      reactions: { thumbsUp: ['demo-user-elena', 'u-julian'] },
+      createdAtMs: baseTime + 48 * 60000,
+      updatedAtMs: baseTime + 48 * 60000,
+    },
+  ],
 };
 
 export const DEMO_REPLIES: Record<string, ThreadReplyItem[]> = {
@@ -166,6 +220,20 @@ export const DEMO_REPLIES: Record<string, ThreadReplyItem[]> = {
       text: '500 messages per export is plenty for v2.4. Let us ship that and revisit pagination in v2.5.',
       createdAtMs: baseTime + 29 * 60000,
       updatedAtMs: baseTime + 29 * 60000,
+    },
+  ],
+  'm-cap-1': [
+    {
+      id: 'r-cap-1',
+      workspaceId: 'campus-capstone',
+      channelId: 'architecture',
+      messageId: 'm-cap-1',
+      authorId: 'u-julian',
+      authorName: 'Julian Vance',
+      authorPhoto: '',
+      text: 'Plus pure state, validation, and auth error helpers are unit-tested cleanly via `node:test`.',
+      createdAtMs: baseTime + 44 * 60000,
+      updatedAtMs: baseTime + 44 * 60000,
     },
   ],
 };
