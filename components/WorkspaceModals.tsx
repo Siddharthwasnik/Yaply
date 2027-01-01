@@ -30,26 +30,26 @@ function ModalShell({ title, subtitle, onClose, children }: BaseModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-heading"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/35"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/50"
     >
-      <div className="w-full max-w-md bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-4">
+      <div className="w-full max-w-md bg-white border-2 border-neutral-950 shadow-[6px_6px_0px_0px_#0A0A0A] overflow-hidden">
+        <div className="px-5 py-4 border-b-2 border-neutral-950 bg-[#FFE500] flex items-start justify-between gap-4">
           <div>
-            <h2 id="modal-heading" className="text-base font-semibold text-slate-900">
+            <h2 id="modal-heading" className="text-base font-bold text-neutral-950">
               {title}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
+            <p className="text-xs font-medium text-neutral-800 mt-0.5">{subtitle}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={`Close ${title} dialog`}
-            className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors"
+            className="p-1.5 text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#FEE2E2] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-5">{children}</div>
+        <div className="p-5 bg-[#FFFDF7]">{children}</div>
       </div>
     </div>
   );
@@ -95,7 +95,7 @@ export function CreateWorkspaceModal({
         <div>
           <label
             htmlFor="workspace-name-input"
-            className="block text-xs font-medium text-slate-700 mb-1.5"
+            className="block text-xs font-bold text-neutral-950 mb-1.5"
           >
             Workspace Name
           </label>
@@ -104,14 +104,14 @@ export function CreateWorkspaceModal({
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Editorial Ops"
+            placeholder="e.g. Studio Ops"
             autoFocus
-            className="w-full px-3 py-2 text-sm text-slate-900 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full px-3 py-2 text-sm font-medium text-neutral-950 bg-white border-2 border-neutral-950 focus:outline-none focus:bg-[#FEF9C3]"
           />
         </div>
 
         {error && (
-          <p role="alert" className="text-xs text-red-700">
+          <p role="alert" className="text-xs font-semibold text-red-950">
             {error}
           </p>
         )}
@@ -120,14 +120,14 @@ export function CreateWorkspaceModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-md transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-bold text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#F4EFE6] transition-colors whitespace-nowrap shrink-0"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-md hover:bg-blue-800 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[3px_3px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 transition-all whitespace-nowrap shrink-0"
           >
             {submitting ? 'Creating...' : 'Create Workspace'}
           </button>
@@ -170,14 +170,14 @@ export function JoinWorkspaceModal({
   return (
     <ModalShell
       title="Join Workspace"
-      subtitle="Enter the invite code shared by a teammate (e.g. DSP-4829)."
+      subtitle="Enter the invite code shared by a teammate (e.g. YPL-4829)."
       onClose={onClose}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label
             htmlFor="invite-code-input"
-            className="block text-xs font-medium text-slate-700 mb-1.5"
+            className="block text-xs font-bold text-neutral-950 mb-1.5"
           >
             Invite Code
           </label>
@@ -186,14 +186,14 @@ export function JoinWorkspaceModal({
             type="text"
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            placeholder="DSP-XXXXXX"
+            placeholder="YPL-XXXXXX"
             autoFocus
-            className="w-full px-3 py-2 text-sm font-mono uppercase text-slate-900 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full px-3 py-2 text-sm font-mono font-bold uppercase text-neutral-950 bg-white border-2 border-neutral-950 focus:outline-none focus:bg-[#FEF9C3]"
           />
         </div>
 
         {error && (
-          <p role="alert" className="text-xs text-red-700">
+          <p role="alert" className="text-xs font-semibold text-red-950">
             {error}
           </p>
         )}
@@ -202,14 +202,14 @@ export function JoinWorkspaceModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-md transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-bold text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#F4EFE6] transition-colors whitespace-nowrap shrink-0"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-md hover:bg-blue-800 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[3px_3px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 transition-all whitespace-nowrap shrink-0"
           >
             {submitting ? 'Joining...' : 'Join Workspace'}
           </button>
@@ -262,7 +262,7 @@ export function CreateChannelModal({
         <div>
           <label
             htmlFor="channel-name-input"
-            className="block text-xs font-medium text-slate-700 mb-1.5"
+            className="block text-xs font-bold text-neutral-950 mb-1.5"
           >
             Channel Name
           </label>
@@ -273,10 +273,10 @@ export function CreateChannelModal({
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. design-reviews"
             autoFocus
-            className="w-full px-3 py-2 text-sm text-slate-900 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full px-3 py-2 text-sm font-medium text-neutral-950 bg-white border-2 border-neutral-950 focus:outline-none focus:bg-[#FEF9C3]"
           />
           {previewSlug && (
-            <p className="text-xs font-mono text-slate-500 mt-1">
+            <p className="text-xs font-mono font-semibold text-neutral-700 mt-1">
               Channel URL slug: #{previewSlug}
             </p>
           )}
@@ -285,7 +285,7 @@ export function CreateChannelModal({
         <div>
           <label
             htmlFor="channel-desc-input"
-            className="block text-xs font-medium text-slate-700 mb-1.5"
+            className="block text-xs font-bold text-neutral-950 mb-1.5"
           >
             Description (optional)
           </label>
@@ -296,12 +296,12 @@ export function CreateChannelModal({
             onChange={(e) => setDescription(e.target.value)}
             placeholder="What is this channel used for?"
             maxLength={200}
-            className="w-full px-3 py-2 text-sm text-slate-900 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full px-3 py-2 text-sm font-medium text-neutral-950 bg-white border-2 border-neutral-950 focus:outline-none focus:bg-[#FEF9C3]"
           />
         </div>
 
         {error && (
-          <p role="alert" className="text-xs text-red-700">
+          <p role="alert" className="text-xs font-semibold text-red-950">
             {error}
           </p>
         )}
@@ -310,14 +310,14 @@ export function CreateChannelModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-md transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-bold text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#F4EFE6] transition-colors whitespace-nowrap shrink-0"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-md hover:bg-blue-800 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[3px_3px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 transition-all whitespace-nowrap shrink-0"
           >
             {submitting ? 'Creating...' : 'Create Channel'}
           </button>

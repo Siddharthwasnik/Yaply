@@ -15,7 +15,7 @@ export const DEMO_WORKSPACES: WorkspaceSummary[] = [
   {
     id: 'studio-core',
     name: 'Studio Core',
-    inviteCode: 'DSP-4829',
+    inviteCode: 'YPL-4829',
     role: 'owner',
   },
 ];

@@ -339,7 +339,7 @@ export function DispatchWorkspace({
       return;
     }
     const id = generateSlugId(name);
-    const inviteCode = generateInviteCode('DSP');
+    const inviteCode = generateInviteCode('YPL');
     const created: WorkspaceSummary = { id, name, inviteCode, role: 'owner' };
     const defaultChannel: ChannelItem = {
       id: 'general',
@@ -595,19 +595,19 @@ export function DispatchWorkspace({
   // Empty Workspace Onboarding (for new live Google Sign-In users)
   if (mode === 'live' && !loadingWorkspaces && workspaces.length === 0) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col">
-        <header className="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
-          <span className="text-lg font-bold text-slate-900 font-display whitespace-nowrap">
-            Dispatch
+      <div className="min-h-screen bg-[#FFFDF7] flex flex-col">
+        <header className="bg-white border-b-2 border-neutral-950 px-6 py-4 flex items-center justify-between gap-4">
+          <span className="text-xl font-extrabold tracking-tight text-neutral-950 font-display whitespace-nowrap">
+            Yaply
           </span>
           <div className="flex items-center gap-3">
-            <span className="text-sm text-slate-600 hidden sm:inline">
+            <span className="text-sm font-semibold text-neutral-800 hidden sm:inline">
               {activeUser.displayName}
             </span>
             <button
               type="button"
               onClick={onSignOut}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 border border-slate-200 bg-white rounded-md hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-neutral-950 border-2 border-neutral-950 bg-white shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FEE2E2] transition-colors whitespace-nowrap shrink-0"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign out</span>
@@ -616,19 +616,19 @@ export function DispatchWorkspace({
         </header>
 
         <main className="flex-1 flex items-center justify-center p-6">
-          <div className="max-w-lg w-full bg-white border border-slate-200 rounded-lg p-7 space-y-6">
+          <div className="max-w-lg w-full bg-white border-2 border-neutral-950 shadow-[6px_6px_0px_0px_#0A0A0A] p-7 space-y-6">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 [text-wrap:balance] mb-2">
+              <h1 className="text-2xl font-extrabold text-neutral-950 [text-wrap:balance] mb-2">
                 Set up your team workspace
               </h1>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm font-medium text-neutral-700 leading-relaxed">
                 Create a new workspace room for your team or join an existing room using a
                 shared invite code.
               </p>
             </div>
 
             {actionError && (
-              <p role="alert" className="text-xs text-red-700 bg-red-50 border border-red-200 p-3 rounded">
+              <p role="alert" className="text-xs font-semibold text-red-950 bg-[#FEE2E2] border-2 border-neutral-950 p-3">
                 {actionError}
               </p>
             )}
@@ -637,7 +637,7 @@ export function DispatchWorkspace({
               <button
                 type="button"
                 onClick={() => setModalKind('create-workspace')}
-                className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-blue-700 rounded-md hover:bg-blue-800 transition-colors whitespace-nowrap"
+                className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[3px_3px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all whitespace-nowrap"
               >
                 <Plus className="w-4 h-4" />
                 <span>Create Workspace</span>
@@ -646,7 +646,7 @@ export function DispatchWorkspace({
               <button
                 type="button"
                 onClick={() => setModalKind('join-workspace')}
-                className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 transition-colors whitespace-nowrap"
+                className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-neutral-950 bg-white border-2 border-neutral-950 shadow-[3px_3px_0px_0px_#0A0A0A] hover:bg-[#F4EFE6] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all whitespace-nowrap"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>Join with Code</span>
@@ -672,40 +672,40 @@ export function DispatchWorkspace({
   }
 
   return (
-    <div className="h-screen w-full bg-white text-slate-900 flex overflow-hidden">
+    <div className="h-screen w-full bg-[#FFFDF7] text-neutral-950 flex overflow-hidden">
       {/* Mobile Sidebar Backdrop */}
       {mobileSidebarOpen && (
         <div
           aria-hidden="true"
           onClick={() => setMobileSidebarOpen(false)}
-          className="fixed inset-0 z-30 bg-slate-900/30 lg:hidden"
+          className="fixed inset-0 z-30 bg-neutral-950/40 lg:hidden"
         />
       )}
 
-      {/* Left Sidebar (260px on desktop) */}
+      {/* Left Sidebar (264px on desktop) */}
       <aside
         aria-label="Workspaces and channels"
-        className={`fixed inset-y-0 left-0 z-40 w-[264px] shrink-0 bg-slate-50 border-r border-slate-200 flex flex-col transition-transform duration-150 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-[264px] shrink-0 bg-[#F4EFE6] border-r-2 border-neutral-950 flex flex-col transition-transform duration-150 lg:static lg:translate-x-0 ${
           mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand + Workspace Selector */}
-        <div className="p-4 border-b border-slate-200 space-y-3">
+        <div className="p-4 border-b-2 border-neutral-950 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-base font-bold tracking-tight text-slate-900 font-display whitespace-nowrap">
-              Dispatch
+            <span className="text-lg font-extrabold tracking-tight text-neutral-950 font-display whitespace-nowrap">
+              Yaply
             </span>
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(false)}
               aria-label="Close navigation sidebar"
-              className="p-1 text-slate-500 hover:text-slate-900 lg:hidden"
+              className="p-1 text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#FEE2E2] lg:hidden"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <label htmlFor="workspace-select" className="sr-only">
               Active Workspace
             </label>
@@ -713,7 +713,7 @@ export function DispatchWorkspace({
               id="workspace-select"
               value={activeWorkspaceId}
               onChange={(e) => selectWorkspace(e.target.value)}
-              className="w-full px-2.5 py-1.5 text-sm font-medium text-slate-900 bg-white border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-2.5 py-1.5 text-sm font-bold text-neutral-950 bg-white border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] focus:outline-none focus:bg-[#FEF9C3]"
             >
               {workspaces.map((ws) => (
                 <option key={ws.id} value={ws.id}>
@@ -723,10 +723,10 @@ export function DispatchWorkspace({
             </select>
 
             {activeWorkspace?.inviteCode && (
-              <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 bg-white border border-slate-200 rounded-md">
+              <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 bg-white border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A]">
                 <div className="min-w-0">
-                  <span className="block text-[11px] text-slate-500">Invite Code</span>
-                  <span className="block text-xs font-mono font-medium text-slate-900 truncate">
+                  <span className="block text-[11px] font-bold text-neutral-600">Invite Code</span>
+                  <span className="block text-xs font-mono font-bold text-neutral-950 truncate">
                     {activeWorkspace.inviteCode}
                   </span>
                 </div>
@@ -734,10 +734,10 @@ export function DispatchWorkspace({
                   type="button"
                   onClick={() => void handleCopyInvite()}
                   aria-label="Copy workspace invite code"
-                  className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold text-neutral-950 bg-[#F4EFE6] border border-neutral-950 hover:bg-[#FFE500] transition-colors whitespace-nowrap shrink-0"
                 >
                   {copiedInvite ? (
-                    <Check className="w-3.5 h-3.5 text-green-600" />
+                    <Check className="w-3.5 h-3.5 text-emerald-700" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
@@ -746,11 +746,11 @@ export function DispatchWorkspace({
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setModalKind('create-workspace')}
-                className="inline-flex items-center justify-center gap-1 px-2 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded hover:bg-slate-100 transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1 px-2 py-1.5 text-xs font-bold text-neutral-950 bg-white border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFE500] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>New Room</span>
@@ -758,7 +758,7 @@ export function DispatchWorkspace({
               <button
                 type="button"
                 onClick={() => setModalKind('join-workspace')}
-                className="inline-flex items-center justify-center gap-1 px-2 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded hover:bg-slate-100 transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1 px-2 py-1.5 text-xs font-bold text-neutral-950 bg-white border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#BAE6FD] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all whitespace-nowrap"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Join Code</span>
@@ -768,24 +768,24 @@ export function DispatchWorkspace({
         </div>
 
         {/* Channels Navigation */}
-        <nav aria-label="Workspace channels" className="flex-1 overflow-y-auto p-3 space-y-1">
-          <div className="flex items-center justify-between px-2 py-1.5">
-            <span className="text-xs font-semibold text-slate-500">Channels</span>
+        <nav aria-label="Workspace channels" className="flex-1 overflow-y-auto p-3 space-y-1.5">
+          <div className="flex items-center justify-between px-1 py-1">
+            <span className="text-xs font-bold text-neutral-700">Channels</span>
             <button
               type="button"
               onClick={() => setModalKind('create-channel')}
               aria-label="Create new channel"
               title="Create channel"
-              className="p-1 text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 rounded transition-colors"
+              className="p-1 text-neutral-950 bg-white border border-neutral-950 hover:bg-[#FFE500] transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
           </div>
 
           {loadingChannels ? (
-            <div className="space-y-1.5 px-2">
-              <div className="h-8 bg-slate-200/70 rounded animate-pulse" />
-              <div className="h-8 bg-slate-200/70 rounded animate-pulse" />
+            <div className="space-y-1.5 px-1">
+              <div className="h-8 bg-white border-2 border-neutral-950 animate-pulse" />
+              <div className="h-8 bg-white border-2 border-neutral-950 animate-pulse" />
             </div>
           ) : (
             channels.map((ch) => {
@@ -796,17 +796,13 @@ export function DispatchWorkspace({
                   type="button"
                   onClick={() => selectChannel(ch.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`w-full flex items-center gap-2 px-2.5 py-2 text-sm rounded-md transition-colors text-left ${
+                  className={`w-full flex items-center gap-2 px-2.5 py-2 text-sm transition-all text-left border-2 ${
                     isActive
-                      ? 'bg-white text-slate-900 font-semibold border border-slate-200'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50 border border-transparent'
+                      ? 'bg-[#FFE500] text-neutral-950 font-bold border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A]'
+                      : 'text-neutral-800 font-medium hover:text-neutral-950 hover:bg-white border-transparent hover:border-neutral-950'
                   }`}
                 >
-                  <Hash
-                    className={`w-4 h-4 shrink-0 ${
-                      isActive ? 'text-blue-700' : 'text-slate-400'
-                    }`}
-                  />
+                  <Hash className="w-4 h-4 shrink-0 text-neutral-950" />
                   <span className="truncate">{ch.name}</span>
                 </button>
               );
@@ -815,16 +811,16 @@ export function DispatchWorkspace({
         </nav>
 
         {/* User Footer */}
-        <div className="p-3 border-t border-slate-200 bg-white space-y-2.5">
+        <div className="p-3 border-t-2 border-neutral-950 bg-white space-y-2.5">
           {mode === 'demo' && (
-            <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-md space-y-2">
-              <p className="text-xs text-slate-600 leading-snug">
+            <div className="p-2.5 bg-[#FEF9C3] border-2 border-neutral-950 space-y-2">
+              <p className="text-xs font-medium text-neutral-900 leading-snug">
                 Preview mode uses sample workspace data locally.
               </p>
               <button
                 type="button"
                 onClick={onSignIn}
-                className="w-full px-3 py-1.5 text-xs font-medium text-white bg-blue-700 rounded hover:bg-blue-800 transition-colors whitespace-nowrap"
+                className="w-full px-3 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all whitespace-nowrap"
               >
                 Sign in with Google to sync
               </button>
@@ -839,10 +835,10 @@ export function DispatchWorkspace({
                 size={32}
               />
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-slate-900 truncate">
+                <p className="text-xs font-bold text-neutral-950 truncate">
                   {activeUser.displayName}
                 </p>
-                <p className="text-[11px] text-slate-500 truncate">
+                <p className="text-[11px] font-medium text-neutral-600 truncate">
                   {mode === 'live' ? 'Cloud Synced' : 'Demo Preview'}
                 </p>
               </div>
@@ -854,7 +850,7 @@ export function DispatchWorkspace({
                 onClick={onSignOut}
                 aria-label="Sign out"
                 title="Sign out"
-                className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors shrink-0"
+                className="p-1.5 text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#FEE2E2] transition-colors shrink-0"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -864,34 +860,34 @@ export function DispatchWorkspace({
       </aside>
 
       {/* Center Channel Viewport */}
-      <div className="flex-1 flex flex-col min-w-0 h-full bg-white">
+      <div className="flex-1 flex flex-col min-w-0 h-full bg-[#FFFDF7]">
         {/* Workspace Top Bar */}
-        <header className="px-4 lg:px-6 py-3 border-b border-slate-200 bg-white flex items-center justify-between gap-3">
+        <header className="px-4 lg:px-6 py-3 border-b-2 border-neutral-950 bg-white flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(true)}
               aria-label="Open workspace navigation"
-              className="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded lg:hidden shrink-0"
+              className="p-1.5 text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#FFE500] lg:hidden shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
 
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 whitespace-nowrap">
-                <span className="text-slate-500 font-normal truncate hidden sm:inline">
+              <div className="flex items-center gap-1.5 text-sm font-bold text-neutral-950 whitespace-nowrap">
+                <span className="text-neutral-600 font-semibold truncate hidden sm:inline">
                   {activeWorkspace?.name || 'Workspace'}
                 </span>
-                <span aria-hidden="true" className="text-slate-300 hidden sm:inline">
+                <span aria-hidden="true" className="text-neutral-400 hidden sm:inline">
                   /
                 </span>
                 <span className="inline-flex items-center gap-1 truncate">
-                  <Hash className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <Hash className="w-3.5 h-3.5 text-neutral-950 shrink-0" />
                   <span className="truncate">{activeChannel?.name || 'general'}</span>
                 </span>
               </div>
               {activeChannel?.description && (
-                <p className="text-xs text-slate-500 truncate max-w-xs xl:max-w-md">
+                <p className="text-xs font-medium text-neutral-600 truncate max-w-xs xl:max-w-md">
                   {activeChannel.description}
                 </p>
               )}
@@ -904,14 +900,14 @@ export function DispatchWorkspace({
               <label htmlFor="channel-search-input" className="sr-only">
                 Search messages in channel
               </label>
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-neutral-700 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="channel-search-input"
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search channel..."
-                className="w-36 xl:w-52 pl-8 pr-3 py-1.5 text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-36 xl:w-52 pl-8 pr-3 py-1.5 text-xs font-medium text-neutral-950 bg-[#F4EFE6] border-2 border-neutral-950 focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -923,10 +919,10 @@ export function DispatchWorkspace({
                 setShowPinnedDrawer((prev) => !prev);
               }}
               aria-expanded={showPinnedDrawer}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all whitespace-nowrap shrink-0 ${
                 showPinnedDrawer
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                  ? 'bg-neutral-950 text-white'
+                  : 'bg-white text-neutral-950 hover:bg-[#F4EFE6]'
               }`}
             >
               <Pin className="w-3.5 h-3.5" />
@@ -938,7 +934,7 @@ export function DispatchWorkspace({
               type="button"
               onClick={() => void handleSummarizeChannel()}
               disabled={summarizingChannel || messages.length === 0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-blue-700 rounded-md hover:bg-blue-800 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-50 disabled:shadow-none transition-all whitespace-nowrap shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>{summarizingChannel ? 'Summarizing...' : 'Summarize'}</span>
@@ -947,19 +943,19 @@ export function DispatchWorkspace({
         </header>
 
         {/* Mobile Search Bar */}
-        <div className="px-4 py-2 border-b border-slate-100 md:hidden">
+        <div className="px-4 py-2 border-b-2 border-neutral-950 bg-[#F4EFE6] md:hidden">
           <div className="relative">
             <label htmlFor="mobile-channel-search" className="sr-only">
               Search messages
             </label>
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-neutral-700 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="mobile-channel-search"
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search messages..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-md focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full pl-8 pr-3 py-1.5 text-xs font-medium text-neutral-950 bg-white border-2 border-neutral-950 focus:outline-none"
             />
           </div>
         </div>
@@ -969,14 +965,14 @@ export function DispatchWorkspace({
           {actionError && (
             <div
               role="alert"
-              className="p-3 border border-red-200 bg-red-50 text-xs text-red-800 rounded-md flex items-center justify-between gap-2"
+              className="p-3 border-2 border-neutral-950 bg-[#FEE2E2] text-xs font-semibold text-red-950 shadow-[3px_3px_0px_0px_#0A0A0A] flex items-center justify-between gap-2"
             >
               <span>{actionError}</span>
               <button
                 type="button"
                 onClick={() => setActionError(null)}
                 aria-label="Dismiss error"
-                className="p-1 hover:bg-red-100 rounded"
+                className="p-1 bg-white border border-neutral-950 hover:bg-neutral-100"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -986,14 +982,14 @@ export function DispatchWorkspace({
           {summaryError && (
             <div
               role="alert"
-              className="p-3 border border-red-200 bg-red-50 text-xs text-red-800 rounded-md flex items-center justify-between gap-2"
+              className="p-3 border-2 border-neutral-950 bg-[#FEE2E2] text-xs font-semibold text-red-950 shadow-[3px_3px_0px_0px_#0A0A0A] flex items-center justify-between gap-2"
             >
               <span>{summaryError}</span>
               <button
                 type="button"
                 onClick={() => setSummaryError(null)}
                 aria-label="Dismiss summary error"
-                className="p-1 hover:bg-red-100 rounded"
+                className="p-1 bg-white border border-neutral-950 hover:bg-neutral-100"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -1010,26 +1006,26 @@ export function DispatchWorkspace({
 
           {loadingMessages ? (
             <div className="space-y-4 py-2">
-              <div className="h-16 bg-slate-100 rounded-md animate-pulse" />
-              <div className="h-16 bg-slate-100 rounded-md animate-pulse" />
-              <div className="h-16 bg-slate-100 rounded-md animate-pulse" />
+              <div className="h-16 bg-white border-2 border-neutral-950 animate-pulse" />
+              <div className="h-16 bg-white border-2 border-neutral-950 animate-pulse" />
+              <div className="h-16 bg-white border-2 border-neutral-950 animate-pulse" />
             </div>
           ) : filteredMessages.length === 0 ? (
-            <div className="border border-slate-200 bg-slate-50 rounded-md p-8 text-center max-w-md mx-auto my-12 space-y-2">
-              <Hash className="w-5 h-5 text-slate-400 mx-auto" />
-              <h2 className="text-base font-semibold text-slate-900">
+            <div className="border-2 border-neutral-950 bg-white shadow-[4px_4px_0px_0px_#0A0A0A] p-8 text-center max-w-md mx-auto my-12 space-y-2">
+              <Hash className="w-5 h-5 text-neutral-950 mx-auto" />
+              <h2 className="text-base font-bold text-neutral-950">
                 {searchQuery
                   ? 'No matching messages'
                   : `Welcome to #${activeChannel?.name || 'channel'}`}
               </h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm font-medium text-neutral-700">
                 {searchQuery
                   ? `No messages matched "${searchQuery}". Try another keyword.`
                   : 'Post the first update below to start collaborating with your team.'}
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y-2 divide-neutral-950/15">
               {filteredMessages.map((msg, idx) => {
                 const prev = idx > 0 ? filteredMessages[idx - 1] : null;
                 const dayLabel = formatDayLabel(msg.createdAtMs);
@@ -1040,10 +1036,10 @@ export function DispatchWorkspace({
                   <React.Fragment key={msg.id}>
                     {showDayHeader && (
                       <div className="py-3 flex items-center gap-3 first:pt-0">
-                        <span className="text-xs font-mono text-slate-500 whitespace-nowrap">
+                        <span className="text-xs font-mono font-bold text-neutral-700 whitespace-nowrap">
                           {dayLabel}
                         </span>
-                        <div className="h-px bg-slate-200 flex-1" />
+                        <div className="h-[2px] bg-neutral-950 flex-1" />
                       </div>
                     )}
                     <MessageRow
@@ -1069,7 +1065,7 @@ export function DispatchWorkspace({
         </main>
 
         {/* Bottom Composer */}
-        <footer className="px-4 lg:px-8 py-4 border-t border-slate-200 bg-white">
+        <footer className="px-4 lg:px-8 py-4 border-t-2 border-neutral-950 bg-white">
           <Composer
             placeholder={`Message #${activeChannel?.name || 'general'}`}
             channelName={activeChannel?.name || 'general'}

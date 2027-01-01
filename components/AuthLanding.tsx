@@ -18,42 +18,42 @@ export function AuthLanding({
   authError,
 }: AuthLandingProps) {
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#FFFDF7] text-neutral-950 flex flex-col">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="border-b border-slate-200 bg-white">
+      <header className="border-b-2 border-neutral-950 bg-white">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-8">
           <a
             href="#overview"
-            className="text-lg font-bold tracking-tight text-slate-900 font-display whitespace-nowrap shrink-0"
+            className="text-xl font-extrabold tracking-tight text-neutral-950 font-display whitespace-nowrap shrink-0"
           >
-            Dispatch
+            Yaply
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
+            className="hidden md:flex items-center gap-6 text-sm font-bold text-neutral-700"
           >
             <a
               href="#overview"
-              className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-neutral-950 hover:underline decoration-2 underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Overview
             </a>
             <a
               href="#channels"
-              className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-neutral-950 hover:underline decoration-2 underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Channels
             </a>
             <a
               href="#threads"
-              className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-neutral-950 hover:underline decoration-2 underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Threads
             </a>
             <a
               href="#summaries"
-              className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-neutral-950 hover:underline decoration-2 underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Summaries
             </a>
@@ -64,7 +64,7 @@ export function AuthLanding({
               type="button"
               onClick={onSignIn}
               disabled={signingIn}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-md hover:bg-blue-800 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2 text-sm font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[3px_3px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-60 transition-all whitespace-nowrap shrink-0"
             >
               {signingIn ? 'Signing in...' : 'Continue with Google'}
             </button>
@@ -83,33 +83,33 @@ export function AuthLanding({
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 flex flex-col justify-center"
           >
-            <p className="text-xs font-mono text-slate-500 mb-3">
+            <p className="text-xs font-mono font-semibold text-neutral-700 mb-3">
               Team Workspace · Channels &amp; Threads
             </p>
-            <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.12] [text-wrap:balance] mb-5">
-              Calm, structured team chat built for deep focus.
+            <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-neutral-950 leading-[1.08] [text-wrap:balance] mb-5">
+              Fast, structured team chat built for loud clarity.
             </h1>
-            <p className="text-base text-slate-600 leading-relaxed max-w-xl mb-8">
+            <p className="text-base font-medium text-neutral-700 leading-relaxed max-w-xl mb-8">
               Organize decisions across topic channels, move side discussions into dedicated
-              slide-over threads, and catch up in seconds with structured AI digests and reply
+              slide-over threads, and catch up in seconds with crisp AI digests and reply
               suggestions.
             </p>
 
             {authError && (
               <div
                 role="alert"
-                className="mb-6 p-3.5 border border-red-200 bg-red-50 text-red-800 text-sm rounded-md"
+                className="mb-6 p-3.5 border-2 border-neutral-950 bg-[#FEE2E2] text-red-950 text-sm font-semibold shadow-[3px_3px_0px_0px_#0A0A0A]"
               >
                 {authError}
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
                 onClick={onSignIn}
                 disabled={signingIn}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-blue-700 rounded-md hover:bg-blue-800 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[4px_4px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-60 transition-all whitespace-nowrap shrink-0"
               >
                 <span>{signingIn ? 'Connecting...' : 'Continue with Google'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -118,56 +118,60 @@ export function AuthLanding({
               <button
                 type="button"
                 onClick={onEnterPreview}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-neutral-950 bg-white border-2 border-neutral-950 shadow-[4px_4px_0px_0px_#0A0A0A] hover:bg-[#F4EFE6] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all whitespace-nowrap shrink-0"
               >
                 <span>Preview Demo Workspace</span>
               </button>
             </div>
           </motion.div>
 
-          {/* Editorial Workspace Preview Frame */}
+          {/* Neubrutalist Workspace Preview Frame */}
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 border border-slate-200 rounded-lg bg-slate-50 flex flex-col overflow-hidden"
+            className="lg:col-span-6 border-2 border-neutral-950 bg-white shadow-[6px_6px_0px_0px_#0A0A0A] flex flex-col overflow-hidden"
           >
-            <div className="px-5 py-3.5 border-b border-slate-200 bg-white flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <Hash className="w-4 h-4 text-slate-400" />
+            <div className="px-5 py-3.5 border-b-2 border-neutral-950 bg-[#F4EFE6] flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2 text-sm font-bold text-neutral-950">
+                <Hash className="w-4 h-4 text-neutral-950" />
                 <span>product-launch</span>
               </div>
-              <span className="text-xs font-mono tabular-nums text-slate-500">
+              <span className="text-xs font-mono font-semibold tabular-nums text-neutral-700">
                 Studio Core · 3 channels
               </span>
             </div>
 
             <div className="p-5 space-y-5 flex-1 bg-white">
               <div className="space-y-1.5">
-                <div className="flex items-baseline gap-2 text-xs text-slate-500">
-                  <span className="text-sm font-semibold text-slate-900">Maya Lin</span>
+                <div className="flex items-baseline gap-2 text-xs text-neutral-600">
+                  <span className="text-sm font-bold text-neutral-950">Maya Lin</span>
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums">09:15</span>
+                  <span className="font-mono font-medium tabular-nums">09:15</span>
                 </div>
-                <p className="text-sm text-slate-700 leading-relaxed">
+                <p className="text-sm font-medium text-neutral-800 leading-relaxed">
                   Finalized the Q1 launch checklist. Let us keep API latency benchmarks in a thread
                   so the main channel stays scannable.
                 </p>
-                <div className="text-xs text-blue-700 font-medium pt-0.5">
+                <button
+                  type="button"
+                  onClick={onEnterPreview}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 bg-[#BAE6FD] border-2 border-neutral-950 px-2.5 py-1 mt-1 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#7DD3FC] transition-colors"
+                >
                   2 replies in thread
-                </div>
+                </button>
               </div>
 
-              <div className="border border-slate-200 bg-slate-50 rounded-md p-4 space-y-2.5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-700" />
+              <div className="border-2 border-neutral-950 bg-[#FEF9C3] p-4 space-y-2.5 shadow-[4px_4px_0px_0px_#0A0A0A]">
+                <div className="flex items-center gap-2 text-xs font-bold text-neutral-950">
+                  <Sparkles className="w-3.5 h-3.5 text-neutral-950" />
                   <span>Thread Digest</span>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs font-medium text-neutral-900 leading-relaxed">
                   Team aligned on a 500-message export cap for v2.4 and scheduled mobile drawer QA
                   for Thursday morning.
                 </p>
-                <div className="text-xs text-slate-500">
+                <div className="text-xs font-mono font-semibold text-neutral-700">
                   Decision · Export limit locked at 500 messages
                 </div>
               </div>
@@ -175,37 +179,46 @@ export function AuthLanding({
           </motion.div>
         </section>
 
-        {/* Three Editorial Feature Pillars */}
-        <section className="border-t border-slate-200 bg-slate-50">
-          <div className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div id="channels" className="space-y-2">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <Hash className="w-4 h-4 text-blue-700" />
+        {/* Three Feature Pillars */}
+        <section className="border-t-2 border-neutral-950 bg-[#F4EFE6]">
+          <div className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+              id="channels"
+              className="bg-white border-2 border-neutral-950 p-5 shadow-[4px_4px_0px_0px_#0A0A0A] space-y-2"
+            >
+              <div className="flex items-center gap-2 text-sm font-bold text-neutral-950">
+                <Hash className="w-4 h-4 text-neutral-950" />
                 <h2>Shared Cloud Rooms</h2>
               </div>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm font-medium text-neutral-700 leading-relaxed">
                 Create dedicated workspaces, share invite codes with teammates, and sync messages
                 across channels in real time.
               </p>
             </div>
 
-            <div id="threads" className="space-y-2">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <MessageSquare className="w-4 h-4 text-blue-700" />
+            <div
+              id="threads"
+              className="bg-white border-2 border-neutral-950 p-5 shadow-[4px_4px_0px_0px_#0A0A0A] space-y-2"
+            >
+              <div className="flex items-center gap-2 text-sm font-bold text-neutral-950">
+                <MessageSquare className="w-4 h-4 text-neutral-950" />
                 <h2>Focused Thread Drawers</h2>
               </div>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm font-medium text-neutral-700 leading-relaxed">
                 Keep main channels clean by spinning side topics into slide-over threads with live
                 reply counts and pinned notes.
               </p>
             </div>
 
-            <div id="summaries" className="space-y-2">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <Sparkles className="w-4 h-4 text-blue-700" />
+            <div
+              id="summaries"
+              className="bg-[#FEF9C3] border-2 border-neutral-950 p-5 shadow-[4px_4px_0px_0px_#0A0A0A] space-y-2"
+            >
+              <div className="flex items-center gap-2 text-sm font-bold text-neutral-950">
+                <Sparkles className="w-4 h-4 text-neutral-950" />
                 <h2>AI Summaries &amp; Drafts</h2>
               </div>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm font-medium text-neutral-800 leading-relaxed">
                 Distill long discussions into decisions and action items, or generate tone-matched
                 reply drafts before sending.
               </p>

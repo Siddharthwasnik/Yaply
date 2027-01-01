@@ -16,10 +16,10 @@ function DispatchAppContent() {
 
   if (!authReady && !demoMode) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center p-6">
-        <div className="space-y-2 text-center">
-          <p className="text-sm font-semibold text-slate-900 font-display">Dispatch</p>
-          <p className="text-xs text-slate-500">Loading workspace...</p>
+      <div className="min-h-screen bg-[#FFFDF7] flex items-center justify-center p-6">
+        <div className="border-2 border-neutral-950 bg-white px-7 py-5 shadow-[4px_4px_0px_0px_#0A0A0A] space-y-1.5 text-center">
+          <p className="text-base font-bold tracking-tight text-neutral-950 font-display">Yaply</p>
+          <p className="text-xs font-medium text-neutral-700">Loading workspace...</p>
         </div>
       </div>
     );
@@ -64,8 +64,10 @@ export default function HomePage() {
       <FirebaseProvider>
         <Suspense
           fallback={
-            <div className="min-h-screen bg-white flex items-center justify-center p-6">
-              <p className="text-xs text-slate-500">Loading Dispatch...</p>
+            <div className="min-h-screen bg-[#FFFDF7] flex items-center justify-center p-6">
+              <div className="border-2 border-neutral-950 bg-[#FFE500] px-5 py-3 shadow-[4px_4px_0px_0px_#0A0A0A]">
+                <p className="text-xs font-bold text-neutral-950">Loading Yaply...</p>
+              </div>
             </div>
           }
         >

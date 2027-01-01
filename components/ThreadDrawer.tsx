@@ -82,13 +82,13 @@ export function ThreadDrawer({
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
       aria-label="Thread discussion"
-      className="fixed inset-0 z-40 lg:static lg:z-auto w-full lg:w-[390px] xl:w-[420px] shrink-0 border-l border-slate-200 bg-white flex flex-col h-full"
+      className="fixed inset-0 z-40 lg:static lg:z-auto w-full lg:w-[390px] xl:w-[420px] shrink-0 border-l-2 border-neutral-950 bg-[#FFFDF7] flex flex-col h-full"
     >
       {/* Header */}
-      <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-3">
+      <div className="px-4 py-3 border-b-2 border-neutral-950 bg-[#F4EFE6] flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-slate-900 truncate">Thread</h2>
-          <p className="text-xs text-slate-500 truncate">#{channelName}</p>
+          <h2 className="text-sm font-bold text-neutral-950 truncate">Thread</h2>
+          <p className="text-xs font-mono font-medium text-neutral-700 truncate">#{channelName}</p>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -96,9 +96,9 @@ export function ThreadDrawer({
             type="button"
             onClick={() => void handleSummarizeThread()}
             disabled={summarizing}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded hover:bg-slate-100 hover:text-slate-900 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 transition-all whitespace-nowrap shrink-0"
           >
-            <Sparkles className="w-3.5 h-3.5 text-blue-700" />
+            <Sparkles className="w-3.5 h-3.5 text-neutral-950" />
             <span>{summarizing ? 'Summarizing...' : 'Summarize Thread'}</span>
           </button>
 
@@ -106,7 +106,7 @@ export function ThreadDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close thread drawer"
-            className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors"
+            className="p-1.5 text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#FEE2E2] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -116,7 +116,7 @@ export function ThreadDrawer({
       {/* Scrollable Body */}
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
         {/* Parent message */}
-        <div className="pb-4 border-b border-slate-200">
+        <div className="pb-4 border-b-2 border-neutral-950">
           <div className="flex items-start gap-3">
             <UserAvatar
               name={parentMessage.authorName}
@@ -125,19 +125,19 @@ export function ThreadDrawer({
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline gap-2 mb-1">
-                <span className="text-sm font-semibold text-slate-900">
+                <span className="text-sm font-bold text-neutral-950">
                   {parentMessage.authorName}
                 </span>
-                <span aria-hidden="true" className="text-slate-300 text-xs">
+                <span aria-hidden="true" className="text-neutral-400 text-xs">
                   ·
                 </span>
-                <time className="text-xs font-mono tabular-nums text-slate-500">
+                <time className="text-xs font-mono font-medium tabular-nums text-neutral-600">
                   {formatShortTime(parentMessage.createdAtMs)}
                 </time>
               </div>
               <FormattedText
                 text={parentMessage.text}
-                className="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap break-words"
+                className="text-sm font-medium text-neutral-900 leading-relaxed whitespace-pre-wrap break-words"
               />
             </div>
           </div>
@@ -147,7 +147,7 @@ export function ThreadDrawer({
         {summaryError && (
           <div
             role="alert"
-            className="p-3 border border-red-200 bg-red-50 text-xs text-red-800 rounded-md"
+            className="p-3 border-2 border-neutral-950 bg-[#FEE2E2] text-xs font-semibold text-red-950"
           >
             {summaryError}
           </div>
@@ -162,20 +162,20 @@ export function ThreadDrawer({
 
         {/* Reply divider */}
         <div className="flex items-center gap-3">
-          <span className="text-xs font-mono tabular-nums text-slate-500 whitespace-nowrap">
+          <span className="text-xs font-mono font-bold tabular-nums text-neutral-700 whitespace-nowrap">
             {replies.length} {replies.length === 1 ? 'reply' : 'replies'}
           </span>
-          <div className="h-px bg-slate-200 flex-1" />
+          <div className="h-[2px] bg-neutral-950 flex-1" />
         </div>
 
         {/* Replies list */}
         {loading ? (
           <div className="space-y-3">
-            <div className="h-12 bg-slate-100 rounded animate-pulse" />
-            <div className="h-12 bg-slate-100 rounded animate-pulse" />
+            <div className="h-12 bg-[#F4EFE6] border-2 border-neutral-950 animate-pulse" />
+            <div className="h-12 bg-[#F4EFE6] border-2 border-neutral-950 animate-pulse" />
           </div>
         ) : replies.length === 0 ? (
-          <p className="text-xs text-slate-500 py-2">
+          <p className="text-xs font-medium text-neutral-600 py-2">
             No replies yet. Start the thread discussion below.
           </p>
         ) : (
@@ -189,19 +189,19 @@ export function ThreadDrawer({
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2 mb-0.5">
-                    <span className="text-xs font-semibold text-slate-900">
+                    <span className="text-xs font-bold text-neutral-950">
                       {reply.authorName}
                     </span>
-                    <span aria-hidden="true" className="text-slate-300 text-xs">
+                    <span aria-hidden="true" className="text-neutral-400 text-xs">
                       ·
                     </span>
-                    <time className="text-[11px] font-mono tabular-nums text-slate-500">
+                    <time className="text-[11px] font-mono font-medium tabular-nums text-neutral-600">
                       {formatShortTime(reply.createdAtMs)}
                     </time>
                   </div>
                   <FormattedText
                     text={reply.text}
-                    className="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap break-words"
+                    className="text-sm font-medium text-neutral-900 leading-relaxed whitespace-pre-wrap break-words"
                   />
                 </div>
               </div>
@@ -211,7 +211,7 @@ export function ThreadDrawer({
       </div>
 
       {/* Thread Composer */}
-      <div className="p-4 border-t border-slate-200 bg-white">
+      <div className="p-4 border-t-2 border-neutral-950 bg-white">
         <Composer
           placeholder="Reply in thread..."
           channelName={channelName}

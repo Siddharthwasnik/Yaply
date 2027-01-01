@@ -1,40 +1,43 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+const bricolage = localFont({
+  src: './fonts/bricolage-grotesque.woff2',
+  weight: '500 800',
   variable: '--font-display',
+  display: 'swap',
 });
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const dmSans = localFont({
+  src: './fonts/dm-sans.woff2',
+  weight: '400 700',
   variable: '--font-sans',
+  display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const jetbrainsMono = localFont({
+  src: './fonts/jetbrains-mono.woff2',
+  weight: '400 700',
   variable: '--font-mono',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'Dispatch — Real-Time Editorial Team Workspace',
+  title: 'Yaply — Real-Time Team Workspace',
   description:
-    'Real-time editorial team chat workspace with channels, threaded discussions, and AI summaries.',
+    'Yaply is a bold real-time team chat workspace with channels, threaded discussions, and AI summaries.',
   openGraph: {
-    title: 'Dispatch — Real-Time Editorial Team Workspace',
+    title: 'Yaply — Real-Time Team Workspace',
     description:
-      'Real-time editorial team chat workspace with channels, threaded discussions, and AI summaries.',
+      'Yaply is a bold real-time team chat workspace with channels, threaded discussions, and AI summaries.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dispatch — Real-Time Editorial Team Workspace',
+    title: 'Yaply — Real-Time Team Workspace',
     description:
-      'Real-time editorial team chat workspace with channels, threaded discussions, and AI summaries.',
+      'Yaply is a bold real-time team chat workspace with channels, threaded discussions, and AI summaries.',
   },
 };
 
@@ -42,11 +45,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolage.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="bg-white text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-900"
+        className="bg-[#FFFDF7] text-neutral-950 font-sans antialiased selection:bg-[#FFE500] selection:text-neutral-950"
       >
         {children}
       </body>

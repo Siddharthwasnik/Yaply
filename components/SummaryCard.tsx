@@ -44,43 +44,43 @@ export function SummaryCard({ title, digest, onDismiss }: SummaryCardProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
       aria-label={title}
-      className="border border-slate-200 bg-slate-50 rounded-md p-4 space-y-3"
+      className="border-2 border-neutral-950 bg-[#FEF9C3] p-4 space-y-3 shadow-[4px_4px_0px_0px_#0A0A0A]"
     >
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-blue-700 shrink-0" />
-          <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
+          <Sparkles className="w-4 h-4 text-neutral-950 shrink-0" />
+          <h3 className="text-sm font-bold text-neutral-950">{title}</h3>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white rounded border border-transparent hover:border-slate-200 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-neutral-950 bg-white border-2 border-neutral-950 shadow-[2px_2px_0px_0px_#0A0A0A] hover:bg-[#FFE500] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all whitespace-nowrap shrink-0"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
           <button
             type="button"
             onClick={onDismiss}
             aria-label={`Dismiss ${title}`}
-            className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-white rounded transition-colors"
+            className="p-1.5 text-neutral-950 bg-white border-2 border-neutral-950 hover:bg-[#FEE2E2] transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      <p className="text-sm text-slate-700 leading-relaxed">{digest.overview}</p>
+      <p className="text-sm font-medium text-neutral-900 leading-relaxed">{digest.overview}</p>
 
       {(digest.keyDecisions.length > 0 ||
         digest.actionItems.length > 0 ||
         digest.openQuestions.length > 0) && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-200">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t-2 border-neutral-950">
           {digest.keyDecisions.length > 0 && (
             <div>
-              <h4 className="text-xs font-semibold text-slate-900 mb-1.5">Key Decisions</h4>
-              <ul className="space-y-1 text-xs text-slate-600 leading-relaxed list-disc pl-4">
+              <h4 className="text-xs font-bold text-neutral-950 mb-1.5">Key Decisions</h4>
+              <ul className="space-y-1 text-xs font-medium text-neutral-800 leading-relaxed list-disc pl-4">
                 {digest.keyDecisions.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
@@ -90,8 +90,8 @@ export function SummaryCard({ title, digest, onDismiss }: SummaryCardProps) {
 
           {digest.actionItems.length > 0 && (
             <div>
-              <h4 className="text-xs font-semibold text-slate-900 mb-1.5">Action Items</h4>
-              <ul className="space-y-1 text-xs text-slate-600 leading-relaxed list-disc pl-4">
+              <h4 className="text-xs font-bold text-neutral-950 mb-1.5">Action Items</h4>
+              <ul className="space-y-1 text-xs font-medium text-neutral-800 leading-relaxed list-disc pl-4">
                 {digest.actionItems.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
@@ -101,8 +101,8 @@ export function SummaryCard({ title, digest, onDismiss }: SummaryCardProps) {
 
           {digest.openQuestions.length > 0 && (
             <div>
-              <h4 className="text-xs font-semibold text-slate-900 mb-1.5">Open Questions</h4>
-              <ul className="space-y-1 text-xs text-slate-600 leading-relaxed list-disc pl-4">
+              <h4 className="text-xs font-bold text-neutral-950 mb-1.5">Open Questions</h4>
+              <ul className="space-y-1 text-xs font-medium text-neutral-800 leading-relaxed list-disc pl-4">
                 {digest.openQuestions.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}

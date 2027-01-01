@@ -101,7 +101,7 @@ export function validateMessageText(raw: string, isReply = false): ValidationRes
   return { ok: true, value: trimmed };
 }
 
-export function generateInviteCode(prefix = 'DSP'): string {
+export function generateInviteCode(prefix = 'YPL'): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let suffix = '';
   for (let i = 0; i < 6; i += 1) {

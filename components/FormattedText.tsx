@@ -5,7 +5,7 @@ import { parseInlineSegments } from '@/lib/chat-logic';
 
 export function FormattedText({
   text,
-  className = 'text-[15px] text-slate-800 leading-relaxed whitespace-pre-wrap break-words',
+  className = 'text-[15px] text-neutral-900 leading-relaxed whitespace-pre-wrap break-words',
 }: {
   text: string;
   className?: string;
@@ -19,7 +19,7 @@ export function FormattedText({
           return (
             <code
               key={i}
-              className="font-mono text-[13px] bg-slate-100 border border-slate-200 text-slate-800 px-1.5 py-0.5 rounded"
+              className="font-mono text-[13px] bg-[#F4EFE6] border border-neutral-950 text-neutral-950 px-1.5 py-0.5 font-medium"
             >
               {seg.value}
             </code>
@@ -27,7 +27,7 @@ export function FormattedText({
         }
         if (seg.type === 'bold') {
           return (
-            <strong key={i} className="font-semibold text-slate-900">
+            <strong key={i} className="font-bold text-neutral-950">
               {seg.value}
             </strong>
           );

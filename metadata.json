@@ -1,6 +1,6 @@
 {
-  "name": "Dispatch",
-  "description": "Real-time editorial team chat workspace with channels, threaded discussions, and AI summaries.",
+  "name": "Yaply",
+  "description": "Yaply is a bold real-time team chat workspace with channels, threaded discussions, and AI summaries.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

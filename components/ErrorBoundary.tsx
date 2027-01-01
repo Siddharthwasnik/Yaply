@@ -33,21 +33,21 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-white flex items-center justify-center p-6">
-          <div className="max-w-md w-full border border-slate-200 bg-slate-50 p-6 rounded-lg">
-            <div className="flex items-center gap-3 text-red-700 mb-3">
+        <div className="min-h-screen bg-[#FFFDF7] flex items-center justify-center p-6">
+          <div className="max-w-md w-full border-2 border-neutral-950 bg-[#FEE2E2] p-6 shadow-[6px_6px_0px_0px_#0A0A0A]">
+            <div className="flex items-center gap-3 text-red-950 mb-3">
               <AlertTriangle className="w-5 h-5 shrink-0" />
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-bold text-neutral-950">
                 Workspace connection interrupted
               </h2>
             </div>
-            <p className="text-sm text-slate-600 leading-relaxed mb-5 break-words">
+            <p className="text-sm font-medium text-neutral-800 leading-relaxed mb-5 break-words">
               {this.state.message}
             </p>
             <button
               type="button"
               onClick={() => this.setState({ hasError: false, message: '' })}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-slate-900 rounded-md hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-neutral-950 bg-[#FFE500] border-2 border-neutral-950 shadow-[3px_3px_0px_0px_#0A0A0A] hover:bg-[#FFD600] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Try again</span>

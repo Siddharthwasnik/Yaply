@@ -114,7 +114,7 @@ export async function createWorkspace(
 
   const workspaceName = validated.value;
   const workspaceId = generateSlugId(workspaceName);
-  const inviteCode = generateInviteCode('DSP');
+  const inviteCode = generateInviteCode('YPL');
   const uid = user.uid;
   const displayName = (user.displayName || user.email?.split('@')[0] || 'Teammate')
     .trim()
